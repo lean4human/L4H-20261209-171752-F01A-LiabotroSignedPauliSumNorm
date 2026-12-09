@@ -24,6 +24,30 @@
           "value": "对原文使用固定 Pauli 测量的最大长度量子随机存取码，带符号和的最大算子范数决定缩放编码布洛赫向量可达到的最坏情形成功概率。"
         }
       },
+      "review": {
+        "boundary_cases": "At m = 0 both sides are zero. For every positive m the finite sign assignment and its Lean extension evaluate identically throughout the sum.",
+        "correspondence": {
+          "conclusion": "The real Euclidean operator norm of the signed sum is at most (sqrt(3) + 1)^m − 1 for every qubit count and sign assignment.",
+          "correspondence": "The matrix entries multiply single-qubit entries over all factors. The half-open interval selects precisely the nonidentity words, and restriction or extension identifies the sign assignments.",
+          "definitions": "Section V.B, page 5, names the four Pauli labels and the right-to-left base-four convention. Equation (76) fixes the unscaled signed sum used in Eq. (78).",
+          "hypotheses": "The qubit count is positive in the source question, and each nonidentity Pauli word gets an arbitrary binary sign assignment. The vector norm is Euclidean.",
+          "reviewer": "site-review-I7zqkHuBSOvzoVvvgZSlurBRpkkO1sra9g8iTM7XoR0",
+          "scope": "The audited proposition is Eq. (78) on the fixed Pauli family. The QRAC success probability gives the motivation, and the later TrureTuring refutation supplies separate solution credit.",
+          "source_statement": "Liabøtrø’s arXiv:1607.02667v2, §IX.A, printed page 10, allows arbitrary binary β immediately after Eq. (75) and asks for the universal operator-norm upper bound in Eq. (78)."
+        },
+        "dependencies": "The target imports Mathlib and opens BigOperators and Matrix.Norms.L2Operator. Its definitions use finite sums and products, complex matrices, natural digits and the real square root.",
+        "domains": "The source uses positive m and binary functions on the nonidentity labels. Lean uses natural m, total Fin 2-valued functions on the naturals, and complex matrices on the computational basis.",
+        "evidence": {
+          "audit_sha256": "c203bedd3bc2f9b33bef44c95a0cf0147359b230a99ae79b3d3998514492df3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8675daf2b0768b946b3a228cc3b3f14e26c1930c6525a249f34b9570b2caf4f7"
+        },
+        "nonvacuity": "For every positive m the interval contains index 1, the Pauli basis is defined, and the constant zero assignment supplies one instance for the universal claim.",
+        "preparer": "site-publication-14014506f2b2966442766f2dadaf39e7e94c3d19",
+        "reviewer": "site-review-I7zqkHuBSOvzoVvvgZSlurBRpkkO1sra9g8iTM7XoR0",
+        "source_sha256": "87951e6609c9fd04d05600827ec3dac5b2d5d17b1d1cae0d6091c25b77784786",
+        "target_digest": "7f2aa66159aa61be4bc79893366343af3a338d8d83a69ecc6f30ec45683d28d1"
+      },
       "source": {
         "authors": [
           "O. Liabøtrø"
@@ -34,7 +58,7 @@
         "revision": "14014506f2b2966442766f2dadaf39e7e94c3d19",
         "sha256": "87951e6609c9fd04d05600827ec3dac5b2d5d17b1d1cae0d6091c25b77784786"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f2aa66159aa61be4bc79893366343af3a338d8d83a69ecc6f30ec45683d28d1"
     }
   }
