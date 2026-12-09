@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171752-F01A-LiabotroSignedPauliSumNorm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$ and every sign assignment $\\beta\\colon\\{1,\\ldots,4^m-1\\}\\to\\{0,1\\}$, does the following inequality hold?\n\n$$\\left\\|\\sum_{k=1}^{4^m-1}(-1)^{\\beta(k)}\\bigotimes_{i=1}^{m}\\tilde{\\sigma}_{c_i(k)}\\right\\|_{\\mathrm{op}}\\le (\\sqrt{3}+1)^m-1.$$",
+          "title": "Liabøtrø’s conjecture on the operator norm of signed Pauli sums",
+          "value": "For the paper’s fixed Pauli measurements on maximal quantum random access codes, the largest signed-sum operator norm determines the worst-case success probability attainable by scaling the encoding Bloch vectors."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$ 和每个符号赋值 $\\beta\\colon\\{1,\\ldots,4^m-1\\}\\to\\{0,1\\}$，下列不等式是否成立？\n\n$$\\left\\|\\sum_{k=1}^{4^m-1}(-1)^{\\beta(k)}\\bigotimes_{i=1}^{m}\\tilde{\\sigma}_{c_i(k)}\\right\\|_{\\mathrm{op}}\\le (\\sqrt{3}+1)^m-1.$$",
+          "title": "Liabøtrø 关于带符号 Pauli 和的算子范数猜想",
+          "value": "对原文使用固定 Pauli 测量的最大长度量子随机存取码，带符号和的最大算子范数决定缩放编码布洛赫向量可达到的最坏情形成功概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "O. Liabøtrø"
+        ],
+        "locator": "arXiv:1607.02667v2, §IX.A, printed p. 10, Eq. (78).",
+        "path": "README.md",
+        "prior_credit": "Liabøtrø posed the conjecture and reported exhaustive checks for one and two qubits. TrureTuring’s fixed declaration SignedPauliSumNormRefutation.result supplies a formal refutation using three qubits.",
+        "revision": "14014506f2b2966442766f2dadaf39e7e94c3d19",
+        "sha256": "87951e6609c9fd04d05600827ec3dac5b2d5d17b1d1cae0d6091c25b77784786"
+      },
+      "state": "preparing",
+      "target_digest": "7f2aa66159aa61be4bc79893366343af3a338d8d83a69ecc6f30ec45683d28d1"
+    }
+  }
 }
