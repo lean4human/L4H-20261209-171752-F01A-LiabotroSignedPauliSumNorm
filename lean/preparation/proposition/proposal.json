@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $m$ and every sign assignment $\\beta\\colon\\{1,\\ldots,4^m-1\\}\\to\\{0,1\\}$, does the following inequality hold?",
+      "id": "quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (β : ℕ → Fin 2),\n    ‖LiabotroSignedPauli.signedSum m β‖ ≤ (Real.sqrt 3 + 1) ^ m - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the $m$-qubit space $(\\mathbb C^2)^{\\otimes m}$ with its usual Hilbert space norm. Set $(\\tilde{\\sigma}_0,\\tilde{\\sigma}_1,\\tilde{\\sigma}_2,\\tilde{\\sigma}_3)=(I_2,X,Y,Z)$, with $X,Y,Z$ the standard Pauli matrices.",
+      "id": "pauli-space-and-labels",
+      "lean_fragment": "noncomputable def LiabotroSignedPauli.digitMatrix : ℕ → Matrix (Fin 2) (Fin 2) ℂ\n  | 0 => 1\n  | 1 => !![0, 1; 1, 0]\n  | 2 => !![0, -Complex.I; Complex.I, 0]\n  | _ => !![1, 0; 0, -1]\n\n/-- The tensor product of Pauli matrices specified by the digits of k. -/\nnoncomputable def LiabotroSignedPauli.word (m k : ℕ) :\n    Matrix (Fin m → Fin 2) (Fin m → Fin 2) ℂ :=\n  Matrix.of fun x y =>\n    ∏ i : Fin m, LiabotroSignedPauli.digitMatrix (k / 4 ^ (i : ℕ) % 4) (x i) (y i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The digit $c_i(k)=\\lfloor k/4^{i-1}\\rfloor\\bmod 4$ is counted from the right, so the terms run once over all Pauli tensor products other than $I_2^{\\otimes m}$.",
+      "id": "base-four-signed-sum",
+      "lean_fragment": "noncomputable def LiabotroSignedPauli.word (m k : ℕ) :\n    Matrix (Fin m → Fin 2) (Fin m → Fin 2) ℂ :=\n  Matrix.of fun x y =>\n    ∏ i : Fin m, LiabotroSignedPauli.digitMatrix (k / 4 ^ (i : ℕ) % 4) (x i) (y i)\n\n/-- The signed sum of all nonidentity Pauli words in Eq. (75). -/\nnoncomputable def LiabotroSignedPauli.signedSum (m : ℕ) (β : ℕ → Fin 2) :\n    Matrix (Fin m → Fin 2) (Fin m → Fin 2) ℂ :=\n  ∑ k ∈ Finset.Ico 1 (4 ^ m), ((-1 : ℂ) ^ (β k : ℕ)) • LiabotroSignedPauli.word m k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left\\|\\sum_{k=1}^{4^m-1}(-1)^{\\beta(k)}\\bigotimes_{i=1}^{m}\\tilde{\\sigma}_{c_i(k)}\\right\\|_{\\mathrm{op}}\\le (\\sqrt{3}+1)^m-1.$$\n\n## Source or original work\n\nO. Liabøtrø, arXiv:1607.02667v2, §IX.A, p. 10, Eq. (78). Eq. (75) specifies the sum and the signs. The base-four convention is given in §V.B, p. 5, before Eq. (30).",
+      "id": "operator-norm-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (β : ℕ → Fin 2),\n    ‖LiabotroSignedPauli.signedSum m β‖ ≤ (Real.sqrt 3 + 1) ^ m - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Lean, $\\beta$ is defined on all natural numbers and only its values on $1,\\ldots,4^m-1$ enter the sum. The Lean target also includes $m=0$, when the sum and the bound are both zero.",
+      "id": "finite-assignment-extension-and-zero",
+      "lean_fragment": "noncomputable def LiabotroSignedPauli.signedSum (m : ℕ) (β : ℕ → Fin 2) :\n    Matrix (Fin m → Fin 2) (Fin m → Fin 2) ℂ :=\n  ∑ k ∈ Finset.Ico 1 (4 ^ m), ((-1 : ℂ) ^ (β k : ℕ)) • LiabotroSignedPauli.word m k\n\n/-- Liabøtrø's operator norm conjecture, arXiv:1607.02667v2, Eq. (78). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (β : ℕ → Fin 2),\n    ‖LiabotroSignedPauli.signedSum m β‖ ≤ (Real.sqrt 3 + 1) ^ m - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14014506f2b2966442766f2dadaf39e7e94c3d19",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement poses the operator-norm upper bound of Eq. (78) for all signs in Eq. (75), with the Pauli words represented as matrices on the finite tensor-product basis.",
+      "credit": "O. Liabøtrø proposed the bound in arXiv:1607.02667v2, §IX.A, and reported numerical checks for one and two qubits. TrureTuring supplies a formal three-qubit refutation in SignedPauliSumNormRefutation.result.",
+      "motivation": "For the fixed Pauli measurements of a maximal binary quantum random access code, the extremal eigenvalue limits how far its encoding Bloch vectors can be scaled and fixes the resulting worst-case success probability.",
+      "statement": "For every positive integer $m$ and every sign assignment $\\beta\\colon\\{1,\\ldots,4^m-1\\}\\to\\{0,1\\}$, does the following inequality hold?\n\n$$\\left\\|\\sum_{k=1}^{4^m-1}(-1)^{\\beta(k)}\\bigotimes_{i=1}^{m}\\tilde{\\sigma}_{c_i(k)}\\right\\|_{\\mathrm{op}}\\le (\\sqrt{3}+1)^m-1.$$",
+      "title": "Liabøtrø’s conjecture on the operator norm of signed Pauli sums"
+    },
+    "zh": {
+      "contribution": "形式化命题将 Pauli 张量积写成有限计算基上的复矩阵，对式 (75) 的每个符号赋值陈述式 (78) 的算子范数上界。",
+      "credit": "O. Liabøtrø 在 arXiv:1607.02667v2 第 IX.A 节提出猜想并报告一、二量子比特的数值核对。TrureTuring 的 SignedPauliSumNormRefutation.result 给出三量子比特的形式化否证。",
+      "motivation": "对使用固定 Pauli 测量的最大长度二元量子随机存取码，极端特征值限制编码布洛赫向量的缩放幅度，并决定这种缩放能达到的最坏情形成功概率。",
+      "statement": "对每个正整数 $m$ 和每个符号赋值 $\\beta\\colon\\{1,\\ldots,4^m-1\\}\\to\\{0,1\\}$，下列不等式是否成立？\n\n$$\\left\\|\\sum_{k=1}^{4^m-1}(-1)^{\\beta(k)}\\bigotimes_{i=1}^{m}\\tilde{\\sigma}_{c_i(k)}\\right\\|_{\\mathrm{op}}\\le (\\sqrt{3}+1)^m-1.$$",
+      "title": "Liabøtrø 关于带符号 Pauli 和的算子范数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171752-F01A-LiabotroSignedPauliSumNorm",
+  "review_scope": {
+    "boundary_cases": "At m = 0 both sides are zero. For every positive m the finite sign assignment and its Lean extension evaluate identically throughout the sum.",
+    "correspondence": {
+      "conclusion": "The real Euclidean operator norm of the signed sum is at most (sqrt(3) + 1)^m − 1 for every qubit count and sign assignment.",
+      "correspondence": "The matrix entries multiply single-qubit entries over all factors. The half-open interval selects precisely the nonidentity words, and restriction or extension identifies the sign assignments.",
+      "definitions": "Section V.B, page 5, names the four Pauli labels and the right-to-left base-four convention. Equation (76) fixes the unscaled signed sum used in Eq. (78).",
+      "hypotheses": "The qubit count is positive in the source question, and each nonidentity Pauli word gets an arbitrary binary sign assignment. The vector norm is Euclidean.",
+      "reviewer": "site-review-I7zqkHuBSOvzoVvvgZSlurBRpkkO1sra9g8iTM7XoR0",
+      "scope": "The audited proposition is Eq. (78) on the fixed Pauli family. The QRAC success probability gives the motivation, and the later TrureTuring refutation supplies separate solution credit.",
+      "source_statement": "Liabøtrø’s arXiv:1607.02667v2, §IX.A, printed page 10, allows arbitrary binary β immediately after Eq. (75) and asks for the universal operator-norm upper bound in Eq. (78)."
+    },
+    "dependencies": "The target imports Mathlib and opens BigOperators and Matrix.Norms.L2Operator. Its definitions use finite sums and products, complex matrices, natural digits and the real square root.",
+    "domains": "The source uses positive m and binary functions on the nonidentity labels. Lean uses natural m, total Fin 2-valued functions on the naturals, and complex matrices on the computational basis.",
+    "nonvacuity": "For every positive m the interval contains index 1, the Pauli basis is defined, and the constant zero assignment supplies one instance for the universal claim.",
+    "preparer": "site-publication-14014506f2b2966442766f2dadaf39e7e94c3d19",
+    "reviewer": "site-review-I7zqkHuBSOvzoVvvgZSlurBRpkkO1sra9g8iTM7XoR0",
+    "source_sha256": "87951e6609c9fd04d05600827ec3dac5b2d5d17b1d1cae0d6091c25b77784786",
+    "target_digest": "7f2aa66159aa61be4bc79893366343af3a338d8d83a69ecc6f30ec45683d28d1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "O. Liabøtrø"
+    ],
+    "locator": "arXiv:1607.02667v2, §IX.A, printed p. 10, Eq. (78).",
+    "path": "README.md",
+    "prior_credit": "Liabøtrø posed the conjecture and reported exhaustive checks for one and two qubits. TrureTuring’s fixed declaration SignedPauliSumNormRefutation.result supplies a formal refutation using three qubits.",
+    "revision": "14014506f2b2966442766f2dadaf39e7e94c3d19",
+    "sha256": "87951e6609c9fd04d05600827ec3dac5b2d5d17b1d1cae0d6091c25b77784786"
+  },
+  "source_digest": "87951e6609c9fd04d05600827ec3dac5b2d5d17b1d1cae0d6091c25b77784786",
+  "sources": {
+    "README.md": {
+      "sha256": "87951e6609c9fd04d05600827ec3dac5b2d5d17b1d1cae0d6091c25b77784786"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix.Norms.L2Operator\n\n/-- The single-qubit matrices for the base-four digits 0, 1, 2, 3. -/\nnoncomputable def LiabotroSignedPauli.digitMatrix : ℕ → Matrix (Fin 2) (Fin 2) ℂ\n  | 0 => 1\n  | 1 => !![0, 1; 1, 0]\n  | 2 => !![0, -Complex.I; Complex.I, 0]\n  | _ => !![1, 0; 0, -1]\n\n/-- The tensor product of Pauli matrices specified by the digits of k. -/\nnoncomputable def LiabotroSignedPauli.word (m k : ℕ) :\n    Matrix (Fin m → Fin 2) (Fin m → Fin 2) ℂ :=\n  Matrix.of fun x y =>\n    ∏ i : Fin m, LiabotroSignedPauli.digitMatrix (k / 4 ^ (i : ℕ) % 4) (x i) (y i)\n\n/-- The signed sum of all nonidentity Pauli words in Eq. (75). -/\nnoncomputable def LiabotroSignedPauli.signedSum (m : ℕ) (β : ℕ → Fin 2) :\n    Matrix (Fin m → Fin 2) (Fin m → Fin 2) ℂ :=\n  ∑ k ∈ Finset.Ico 1 (4 ^ m), ((-1 : ℂ) ^ (β k : ℕ)) • LiabotroSignedPauli.word m k\n\n/-- Liabøtrø's operator norm conjecture, arXiv:1607.02667v2, Eq. (78). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (β : ℕ → Fin 2),\n    ‖LiabotroSignedPauli.signedSum m β‖ ≤ (Real.sqrt 3 + 1) ^ m - 1\n",
+    "state": "preparing",
+    "target_digest": "7f2aa66159aa61be4bc79893366343af3a338d8d83a69ecc6f30ec45683d28d1"
+  },
+  "target_id": "proposition"
+}

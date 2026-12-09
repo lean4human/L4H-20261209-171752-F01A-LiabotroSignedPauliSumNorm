@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The additional natural number m = 0 in Lean has empty support and yields 0 ≤ 0, so the positive-count assertion is equivalent.",
+      "clause": "quantifiers",
+      "conclusion": "The quantified assertion is the displayed upper bound for each assignment individually. It consequently bounds the maximum over those assignments.",
+      "definitions": "A binary assignment is a function on the paper’s one-based term indices. The values 0 and 1 select the scalar coefficients +1 and −1.",
+      "dependencies": "Fin 2 models the two exponent values, and Finset.Ico provides the finite set of indices that can affect the statement.",
+      "hypotheses": "For each positive m all assignments of the indicated finite type are allowed. The Lean function on naturals restricts to one of these assignments.",
+      "nonvacuity": "At each count the all-zero function is an assignment, and for positive m the index 1 already provides a nonidentity term.",
+      "quantifiers": "Equation (78) asks for every positive number of qubits, and the sentence after Eq. (75) allows every binary assignment at each such count.",
+      "scope_and_credit": "Liabøtrø specifies the arbitrary binary function in Eq. (75) and conjectures the universal inequality in Eq. (78).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-qubit word, if formed, has the empty product as its single entry. Every occurrence of a digit is reduced modulo four.",
+      "clause": "pauli-space-and-labels",
+      "conclusion": "The product defining each matrix entry of word is the corresponding entry of the ordered tensor product of the four Pauli choices.",
+      "definitions": "The tensor basis is indexed by functions Fin m → Fin 2. The digits 0, 1, 2 and 3 label the matrices I₂, X, Y and Z in that order.",
+      "dependencies": "Mathlib supplies the complex unit, finite products and matrix operations used to construct the tensor-product entries.",
+      "hypotheses": "The entries are complex and the basis is orthonormal for the usual tensor-product Hilbert space, as required for the induced norm.",
+      "nonvacuity": "For one qubit the basis has two vectors and indices 1, 2 and 3 select the three standard nonidentity Pauli matrices.",
+      "quantifiers": "The same four single-qubit matrices supply the tensor factors for every qubit position and every summation index at each m.",
+      "scope_and_credit": "The labels come from Liabøtrø’s paragraph preceding Eq. (30). The unscaled factors in Eq. (75) are confirmed by the tensor expansion in Eq. (76).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero would give the identity on all qubits and is excluded. The endpoint 4^m is excluded, yielding an empty interval at m = 0.",
+      "clause": "base-four-signed-sum",
+      "conclusion": "Base-four expansion bijects those indices with the Pauli words having at least one nonidentity factor. Each is added once with its assigned sign.",
+      "definitions": "The rightmost digit has exponent zero. Thus the zero-based Lean index i uses k / 4^i % 4, and the scalar is (−1) to the binary exponent β(k).",
+      "dependencies": "The interval Ico, natural-number quotient and remainder, matrix scalar multiplication and finite sum implement Eq. (75).",
+      "hypotheses": "Every index in the half-open Lean interval [1, 4^m) has exactly m base-four digits when leading zeroes are included.",
+      "nonvacuity": "For positive m the index 1 selects X on the first factor and the identity on the others, so an admissible nonidentity word exists.",
+      "quantifiers": "For each positive m, the index runs from 1 through 4^m−1 inclusive, and the product contains one factor for each of the m positions.",
+      "scope_and_credit": "The indexing convention is Liabøtrø’s §V.B convention and the signed sum is Eq. (75) in §IX.A for fixed Pauli factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent m acts on the whole positive base. It gives 1 at m = 0, so subtraction yields zero exactly when the sum is empty.",
+      "clause": "operator-norm-bound",
+      "conclusion": "The left side is at most the real number (sqrt(3) + 1)^m − 1. The preceding lower eigenvalue bound in the paper gives the same universal comparison by simultaneous sign reversal.",
+      "definitions": "Matrix.Norms.L2Operator selects the norm induced by the Euclidean norm on the complex computational basis. For the Hermitian sum it is the largest eigenvalue modulus.",
+      "dependencies": "The scoped operator norm and Real.sqrt from Mathlib give the real comparison with the Euclidean operator norm selected in the target.",
+      "hypotheses": "The sum uses all nonidentity Pauli tensor words with signs of modulus one. The sign family is closed under a simultaneous flip of every sign.",
+      "nonvacuity": "At m = 1 there are three signed Pauli matrices in each sum, and the claimed bound is the nonzero number sqrt(3).",
+      "quantifiers": "The norm comparison is inside both universal quantifiers and must hold separately for every count and every allowed sign assignment.",
+      "scope_and_credit": "Equation (78) is Liabøtrø’s positive conjecture. The fixed TrureTuring declaration SignedPauliSumNormRefutation.result is credited with its later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the sum is empty and the real right side is (sqrt(3) + 1)^0 − 1 = 0, making the comparison 0 ≤ 0.",
+      "clause": "finite-assignment-extension-and-zero",
+      "conclusion": "Each positive-m inequality is the same after restriction or extension, and the additional zero-qubit inequality holds for every total function.",
+      "definitions": "Restriction to Ico 1 (4^m) yields the finite assignment, and extending any finite assignment by zero gives a total function back.",
+      "dependencies": "Finite summation over Ico and the zero operator norm suffice at the boundary. The equivalence uses the fact that the summand reads β only at k.",
+      "hypotheses": "Values outside the interval may be chosen independently because the definition of signedSum only evaluates the function at indices in the interval.",
+      "nonvacuity": "Every assignment in the paper is represented by an extension, and the extended type also has a constant zero function for every m.",
+      "quantifiers": "The finite-domain statement quantifies over positive integers and the Lean statement quantifies over all naturals and all total functions into Fin 2.",
+      "scope_and_credit": "The extension and zero-qubit case are features of the Lean encoding of Liabøtrø’s finite-domain question spelled out by the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8675daf2b0768b946b3a228cc3b3f14e26c1930c6525a249f34b9570b2caf4f7",
+  "repository": "lean4human/L4H-20261209-171752-F01A-LiabotroSignedPauliSumNorm",
+  "reviewer_operation": "site-review-I7zqkHuBSOvzoVvvgZSlurBRpkkO1sra9g8iTM7XoR0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions cover the universal qubit count and sign assignment, the Pauli factors and their base-four indices, the nonidentity signed sum, the Euclidean operator norm and the exact upper bound in Eq. (78). The displayed conjecture follows Eq. (75) in §IX.A of arXiv:1607.02667v2. The labels on page 5 and expansion in Eq. (76) on page 10 fix the factor conventions. Restricting or extending sign functions preserves the sum, and the natural-number extension contributes the true empty-sum case at zero. The discussion of QRAC success probability identifies the application of this complete proposition.",
+  "source_digest": "87951e6609c9fd04d05600827ec3dac5b2d5d17b1d1cae0d6091c25b77784786",
+  "target_id": "proposition"
+}
